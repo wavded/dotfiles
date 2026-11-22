@@ -1,7 +1,12 @@
-require("rexdiff")
+require("rexdiff_toggle")({
+  keybindings = {
+    ["next-file"] = { "ctrl+j" },
+    ["prev-file"] = { "ctrl+k" },
+  },
+})
 
 rex.bind("ctrl+a>r", "client.config.reload")
-rex.bind("ctrl+a>d", "rexdiff_toggle")
+rex.bind("ctrl+a>d", "rexdiff_toggle", { placement = "overlay" })
 rex.bind("ctrl+a>[", "pane.copy_mode.enter")
 
 rex.bind("ctrl+a>ctrl+n", "client.tab.new")
