@@ -30,6 +30,10 @@ alias ip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias localip="ipconfig getifaddr en0"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
+# Antigravity
+alias a='agy --model gemini-4-neon-medium'
+alias am='agy --model gemini-4-hydrogen-medium'
+
 # Codex
 alias c='codex --profile trusted --model gpt-6.1-sol'
 alias cm='codex --profile trusted --model gpt-6.1-terra -c model_reasoning_effort=medium -c service_tier=fast'

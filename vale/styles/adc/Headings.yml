@@ -9,6 +9,7 @@ indicators:
 exceptions:
   - MCP
   - YouTrack
+  - Astro
   - Slack
   - Azure
   - CLI
