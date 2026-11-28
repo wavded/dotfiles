@@ -12,6 +12,9 @@ brew cleanup
 # == Bun
 bun up -gL
 
+# == Skills
+bunx skills update -g
+
 # == Python
 uv tool upgrade --all
 

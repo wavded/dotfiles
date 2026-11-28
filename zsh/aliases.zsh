@@ -31,8 +31,19 @@ alias localip="ipconfig getifaddr en0"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 # Antigravity
-alias a='agy --model gemini-4-neon-medium'
-alias am='agy --model gemini-4-hydrogen-medium'
+_agy() {
+  (
+    if [ -f "$HOME/.codex/.env" ]; then
+      set -a
+      . "$HOME/.codex/.env"
+      set +a
+    fi
+    exec agy "$@"
+  )
+}
+alias a='_agy --model gemini-4-neon-medium'
+alias am='_agy --model gemini-4-hydrogen-medium'
+alias ar='_agy --continue'
 
 # Codex
 alias c='codex --profile trusted --model gpt-6.1-sol'
