@@ -1,6 +1,9 @@
 typeset -U PATH path
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Set the prefix for commands printed by set -x.
+export PS4='%F{magenta}%f '
+
 # Make vim the default editor.
 export EDITOR='vim';
 hash nvim >/dev/null 2>&1 && export EDITOR="nvim"
