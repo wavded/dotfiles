@@ -81,11 +81,8 @@ brew install stylua
 
 # == Cask
 brew install --cask postico
-brew install --cask gitup
 brew install --cask imageoptim
-brew install --cask appcleaner
 brew install --cask slack
-brew install --cask ghostty
 brew install --cask tailscale
 brew install --cask 1password
 
