@@ -1,0 +1,36 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "always-proceed",
+  "copyOnSelect": false,
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "allow": [
+      "mcp(grafana/search_dashboards)",
+      "mcp(grafana/get_dashboard_summary)",
+      "mcp(grafana/get_dashboard_panel_queries)",
+      "mcp(grafana/get_annotations)",
+      "mcp(grafana/list_incidents)",
+      "mcp(grafana/query_prometheus)",
+      "mcp(youtrack/get_issue)",
+      "mcp(youtrack/add_issue_comment)",
+      "command(pnpm lint)",
+      "command(pnpm test)",
+      "command(git)",
+      "command(bun lint)"
+    ]
+  },
+  "runningLightSpeed": "slow",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "toolPermission": "always-proceed",
+  "verbosity": "low",
+  "voice": {
+    "voice": "Neno",
+    "playbackSpeed": 1.5
+  }
+}

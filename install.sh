@@ -26,6 +26,7 @@ if [[ `uname` == "Darwin" ]]; then
 
   mkdir -p "$HOME/.codex"
   mkdir -p "$HOME/.pi/agent"
+  mkdir -p "$HOME/.gemini/antigravity-cli"
   mkdir -p "$HOME/.config/rex"
 
   rm-if-present "$HOME/.config/rex/init.lua" "$dir/rex/init.lua"
@@ -33,6 +34,9 @@ if [[ `uname` == "Darwin" ]]; then
   rm-if-present "$HOME/.codex/agents.md" "$dir/codex/agents.md"
   rm-if-present "$HOME/.pi/agent/AGENTS.md" "$dir/codex/agents.md"
   rm-if-present "$HOME/.pi/agent/settings.json" "$dir/pi/settings.json"
+  rm-if-present "$HOME/.gemini/gemini.md" "$dir/codex/agents.md"
+  rm-if-present "$HOME/.gemini/antigravity-cli/settings.json" "$dir/agy/settings.json"
+  rm-if-present "$HOME/.gemini/antigravity-cli/statusline.sh" "$dir/agy/statusline.sh"
   rm-if-present "$HOME/.config/nvim" "$dir/nvim"
   rm-if-present "$HOME/.config/starship.toml" "$dir/starship.toml"
 
