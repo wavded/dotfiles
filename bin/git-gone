@@ -3,6 +3,7 @@ set -euo pipefail
 
 git fetch -p
 current=$(cd "$(git rev-parse --show-toplevel)" && pwd -P)
+git worktree prune
 refs=$(git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads)
 paths=()
 branches=()
@@ -24,6 +25,7 @@ done < <(git worktree list --porcelain -z)
 for ((i = 2; i <= ${#paths[@]}; i++)); do
   worktree=${paths[i]}
   [[ -z "${locks[i]}" ]] || continue
+  [[ -d "$worktree" ]] || continue
   [[ "$(cd "$worktree" && pwd -P)" != "$current" ]] || continue
   dirty=$(git -C "$worktree" status --porcelain)
   if [[ -z "$dirty" ]] && git worktree remove -- "$worktree"; then
