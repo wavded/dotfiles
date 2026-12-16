@@ -5,9 +5,13 @@ set -x
 sudo softwareupdate -i -a
 
 # == Homebrew
-brew update
-brew upgrade
-brew cleanup
+brew_bin=$(command -v brew)
+brew_owner=$(stat -f '%Su' "$(brew --prefix)")
+if [[ "$brew_owner" == "$USER" ]]; then
+  brew update && brew upgrade && brew cleanup
+else
+  sudo -Hu "$brew_owner" /bin/zsh -c "$brew_bin update && $brew_bin upgrade && $brew_bin cleanup"
+fi
 
 # == Bun
 bun up -gL
