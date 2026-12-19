@@ -42,7 +42,7 @@ _agy() {
   )
 }
 alias a='_agy --model gemini-4-neon-medium'
-alias am='_agy --model gemini-4-hydrogen-medium'
+alias am='_agy --model gemini-helium-medium'
 alias at='_agy --model gemini-4-neon-high'
 alias ar='_agy --continue'
 
