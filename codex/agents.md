@@ -24,4 +24,5 @@ Exceptions: explain fully when the user asks for an explanation, and confirm bef
 - Use the `gh` command for GitHub.
 - Use `rg` instead of `grep`.
 - Use `fd` instead of `find`.
-- Preview markdown files and artifacts in a Rex split pane using `mdd`
+
+If a task creates a single markdown file as a result, automatically open in a Rex split pane using `mdd`.

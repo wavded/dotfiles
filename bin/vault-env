@@ -6,10 +6,14 @@ export VAULT_CACERT="${VAULT_CACERT:-$HOME/.vault-certs/server.crt}"
 
 data=$(vault kv get -format=json -mount=kv "${1:?Usage: vault-env secret [output]}" | jq -r '
   .data.data | to_entries[] | (.key | ascii_upcase) as $key |
-  if ($key | test("^[A-Z_][A-Z0-9_]*$")) and
-     (.value | type == "string") and
-     (.value | test("[$#\\\\\\r\\n]|^\\s|\\s$") | not)
-  then "\($key)=\(.value | tojson)" else error("Unsupported .env entry") end
+  if ($key | test("^[A-Z_][A-Z0-9_]*$") | not) or
+     (.value | type != "string") or
+     (.value | test("[\\r\\n]"))
+  then error("Unsupported .env entry: \($key)")
+  elif (.value | test("[$`\\\\\"]")) then
+    if (.value | contains("\u0027")) then error("Unsupported .env entry: \($key)")
+    else "\($key)=\u0027\(.value)\u0027" end
+  else "\($key)=\(.value | tojson)" end
 ')
 
 umask 077
